@@ -46,7 +46,7 @@ You can download the [SSJ Creator](https://play.google.com/store/apps/details?id
 ## 3.2 Create BITalino sensor component
 In general, a pipeline consists of multiple components such as *Sensors* (provide data to the pipeline), *Transformers* (modify the data) and *Consumers* (take data from the pipeline).
 
-In order to add a new sensor component, tap on the (+) icon at the bottom right corner and select *Sensors*. From the list of supported sensors select *bitalino*. Then tap on the newly created *Bit* component to edit its options.
+In order to add a new sensor component, tap on the (+) icon in the bottom right corner and select *Sensors*. From the list of supported sensors select *bitalino*. Then tap on the newly created *Bit* component to edit its options.
 
 You can either enter the MAC address (which can be found on the side of the BITalino Core case, see [Section 2.1](#mac-address)) or the device name (which can be found in the list of available bluetooth devices, see [Section 2.2](#bluetooth-list)). Additionally, you can change the sample rate at which the sensor provides data to the pipeline.
 
@@ -55,14 +55,14 @@ You can either enter the MAC address (which can be found on the side of the BITa
 ## 3.3 Create pulse sensor channel component
 Since sensors can have multiple data channels (e.g., a camera sensor can have a video and an audio channel) we also need to add the corresponding channel to the pipeline.
 
-In order to add a new sensor channel component, tap on the (+) icon at the bottom right corner and select *Sensor Channels*. From the list of available sensor channels tap on *bitalino* and select the *PulseChannel*. Then tap on the newly created *PCh* component to edit its options.
+In order to add a new sensor channel component, tap on the (+) icon in the bottom right corner and select *Sensor Channels*. From the list of available sensor channels tap on *bitalino* and select the *PulseChannel*. Then tap on the newly created *PCh* component to edit its options.
 
 Configure the channel id according to the analog port you used to connect the pulse sensor to the BITalino Core unit (A1 corresponds to channel id 0).
 
 ![SSJ Creator - create pulse channel](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-create-pulse-channel.png)
 
 ## 3.4 Create signal painter component
-For demonstration purposes we will also add a component which displays the signal data. In order to do that, tap on the (+) icon at the bottom right corner and select *Consumers*. From the list of available consumers tap on *graphic* and select *SignalPainter*.
+For demonstration purposes we will also add a component which displays the signal data. In order to do that, tap on the (+) icon in the bottom right corner and select *Consumers*. From the list of available consumers tap on *graphic* and select *SignalPainter*.
 
 ![SSJ Creator - create signal painter](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-create-signal-painter.png)
 
