@@ -50,9 +50,7 @@ In order to add a new sensor component, tap on the (+) icon at the bottom right 
 
 You can either enter the MAC address (which can be found on the side of the BITalino Core case, see [Section 2.1](#mac-address)) or the device name (which can be found in the list of available bluetooth devices, see [Section 2.2](#bluetooth-list)). Additionally, you can change the sample rate at which the sensor provides data to the pipeline.
 
-![SSJ Creator - add sensor](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-add-sensor.jpg)
-![SSJ Creator - sensor list](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-sensor-list.jpg)
-![SSJ Creator - sensor options](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-bit-options.jpg)
+![SSJ Creator - create bitalino sensor](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-create-bitalino-sensor.png)
 
 ## 3.3 Create pulse sensor channel component
 Since sensors can have multiple data channels (e.g., a camera sensor can have a video and an audio channel) we also need to add the corresponding channel to the pipeline.
@@ -61,23 +59,17 @@ In order to add a new sensor channel component, tap on the (+) icon at the botto
 
 Configure the channel id according to the analog port you used to connect the pulse sensor to the BITalino Core unit (A1 corresponds to channel id 0).
 
-![SSJ Creator - add channel](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-add-channel.jpg)
-![SSJ Creator - channel list](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-channel-list.jpg)
-![SSJ Creator - channel options](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-pch-options.jpg)
+![SSJ Creator - create pulse channel](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-create-pulse-channel.png)
 
 ## 3.4 Create signal painter component
 For demonstration purposes we will also add a component which displays the signal data. In order to do that, tap on the (+) icon at the bottom right corner and select *Consumers*. From the list of available consumers tap on *graphic* and select *SignalPainter*.
 
-![SSJ Creator - add consumer](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-add-consumer.jpg)
-![SSJ Creator - consumer list](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-consumer-list.jpg)
-![SSJ Creator - pipeline components](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-pipeline-components.jpg)
+![SSJ Creator - create signal painter](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-create-signal-painter.png)
 
 ## 3.5 Connect components
 After all components have been added we need to connect them in order to define the data flow within the pipeline. For that, press and hold the *Bit* component until a trash icon appears in the bottom left corner. Then drag it over the *PCh* component and let go. The sensor is now connected to the channel. Repeat the same step with the *PCh* component (drag it over *SPa*) to connect the channel  to the signal painter component.
 
-![SSJ Creator - connect sensor](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-connect-sensor.jpg)
-![SSJ Creator - connect channel](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-connect-channel.jpg)
-![SSJ Creator - final pipeline](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-pipeline-connected.jpg)
+![SSJ Creator - connect components](https://hcmlab.github.io/ssj/wiki/images/ssj-creator-connect-components.png)
 
 (Hint: *You can move a component by pressing and holding it until the trash icon appears and then dragging it to the target location; You can delete a component by dragging it onto the trash icon*)
 
