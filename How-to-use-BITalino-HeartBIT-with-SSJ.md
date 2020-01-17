@@ -76,6 +76,7 @@ After all components have been added we need to connect them in order to define 
 ## 3.6 Start pipeline
 In order to start the pipeline, tap on the ⏵ button at the bottom of the screen. You can switch to the second tab at the top to access the debug console to ensure that no error has occurred. **Note: It can take up to 30 seconds until a connection to the BITalino Core has been established**. Until then the sensor channel will send zeroes to the connected components. After a successful connection you can switch to the third tab which displays the output of the signal painter component.
 
+![SSJ Creator - start pipeline](https://github.com/hcmlab/ssj/blob/gh-pages/wiki/images/ssj-creator-tabs.png)
 
 Success! You have created and started your first pipeline! (Hint: *If you want to save the data instead of displaying it you can replace the signal painter component with a file writer component*)
 
