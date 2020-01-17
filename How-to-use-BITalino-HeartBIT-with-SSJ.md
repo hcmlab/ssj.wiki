@@ -137,7 +137,36 @@ pipeline.addConsumer(logger, channel);
 ```
 
 ## 4.7 Start pipeline
-Once you have created and added all objects to the pipeline you can start it with the following code:
+Once you have created and added all objects to the pipeline your code should look similar to that:
+
+```java
+// Imports
+import hcm.ssj.bitalino.Bitalino;
+import hcm.ssj.bitalino.PulseChannel;
+import hcm.ssj.core.Pipeline;
+import hcm.ssj.test.Logger;
+
+// Get pipeline
+Pipeline pipeline = Pipeline.getInstance();
+
+// Create sensor
+Bitalino sensor = new Bitalino();
+sensor.options.address.set("20:18:05:28:47:08"); // or sensor.options.name.set("BITalino-XX-XX");
+sensor.options.sr.set(10);
+
+// Create channel
+PulseChannel channel = new PulseChannel();
+channel.options.channel.set(0);
+
+// Create consumer
+Logger logger = new Logger();
+
+// Add components to pipeline
+pipeline.addSensor(sensor, channel);
+pipeline.addConsumer(logger, channel);
+```
+
+You can now start the pipeline with the following code:
 
 ```java
 pipeline.start();
