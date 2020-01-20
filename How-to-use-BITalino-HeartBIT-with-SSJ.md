@@ -91,7 +91,7 @@ In order to stop the pipeline, tap on the ⏸ button at the bottom of the screen
 To use libssj in your own application, simply add the following gradle dependency:
 
 ```gradle
-implementation 'com.github.hcmlab:libssj:0.7.5'
+implementation 'com.github.hcmlab:libssj:0.7.6'
 ```
 After that you can start using the SSJ framework.
 
