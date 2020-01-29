@@ -3,7 +3,7 @@
 * Android Smartphone (Version >= 4.1)
 * [BITalino HeartBIT](https://plux.info/bundles/428-bitalino-revolution-heartbit-bt.html)
 * Depending on the intended use case:
-    * The [SSJ Creator](https://play.google.com/store/apps/details?id=hcm.ssj.creator) app provides a graphical user interface which enables the creation of processing pipelines without writing a single line of code. For this method see [Section 3](#gui-method).
+    * The [SSJ Creator](https://play.google.com/store/apps/details?id=hcm.ssj.creator) app (search for "ssj sensor data processing" in Google Play Store) provides a graphical user interface which enables the creation of processing pipelines without writing a single line of code. For this method see [Section 3](#gui-method).
     * The [SSJ framework](https://github.com/hcmlab/ssj) provides a programmable interface for creating processing pipelines directly with code which can be used in your own apps. For this method see [Section 4](#code-method).
 
 # 2. Preparation
