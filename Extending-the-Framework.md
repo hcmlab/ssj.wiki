@@ -7,7 +7,7 @@ In general, the framework consists of the following components:
 To create your own components you can follow the steps below.
 
 # Creating Sensors
-The first step is to integrate a new sensor is to create a new Java class that extends the abstract `Sensor` class.
+The first step to integrate a new sensor is to create a new Java class that extends the abstract `Sensor` class.
 
 ```java
 import hcm.ssj.core.Sensor;
