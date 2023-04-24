@@ -47,7 +47,7 @@ public class MySensor extends Sensor
 
     public MySensor()
     {
-        // Set custom name for your sensor component (shows up in SSJ Creator)
+        // Set custom name for your component (shows up in SSJ Creator)
         _name = "MySensor";
     }
 
@@ -128,6 +128,7 @@ public class MySensorChannel extends SensorChannel
 
     public MySensorChannel()
     {
+        // Set custom name for your component (shows up in SSJ Creator)
         _name = "MySensorChannel";
     }
 
@@ -268,6 +269,7 @@ public class MyTransformer extends Transformer
 
     public MyTransformer()
     {
+        // Set custom name for your component (shows up in SSJ Creator)
         _name = "MyTransformer";
     }
 
@@ -373,6 +375,7 @@ transformer.options.myStringOption.set("custom value");
 Logger logger = new Logger();
 
 // Add components to pipeline
+[...]
 pipeline.addTransformer(transformer, sensorChannel);
 pipeline.addConsumer(logger, transformer);
 
@@ -380,3 +383,136 @@ pipeline.start();
 ```
 
 # Creating Consumers
+Consumers mainly take the data from the pipeline and perform an external action (e.g., write to filesystem, send over network, etc...). To integrate your own consumer, simply create a new Java class that extends the abstract `Consumer` class.
+
+```java
+import hcm.ssj.core.Consumer;
+
+public class MyConsumer extends Consumer
+{
+
+}
+```
+
+Afterwards, overwrite the abstract methods. A basic structure should look like this:
+
+```java
+import hcm.ssj.core.Consumer;
+import hcm.ssj.core.Log;
+import hcm.ssj.core.SSJFatalException;
+import hcm.ssj.core.event.Event;
+import hcm.ssj.core.option.Option;
+import hcm.ssj.core.option.OptionList;
+import hcm.ssj.core.stream.Stream;
+
+
+public class MyConsumer extends Consumer
+{
+    public class Options extends OptionList
+    {
+        // Specify your options here
+        public final Option<String> myStringOption = new Option<>("myStringOption", "default value", String.class, "option description");
+        public final Option<Boolean> myBooleanOption = new Option<>("myBooleanOption", true, Boolean.class, "option description");
+        public final Option<Float> myFloatOption = new Option<>("myFloatOption", 1.0f, Float.class, "option description");
+        public final Option<Integer> myIntOption = new Option<>("myIntOption", 1, Integer.class, "option description");
+
+        private Options()
+        {
+            addOptions();
+        }
+    }
+    public final Options options = new Options();
+
+    public MyConsumer()
+    {
+        // Set custom name for your component (shows up in SSJ Creator)
+        _name = "MyConsumer";
+    }
+
+    @Override
+    public OptionList getOptions()
+    {
+        return options;
+    }
+
+    @Override
+    public void enter(Stream[] stream_in) throws SSJFatalException
+    {
+        // Called once at the pipeline start (before consume loop)
+        // Used for setup
+    }
+
+    @Override
+    protected void consume(Stream[] stream_in, Event trigger) throws SSJFatalException
+    {
+        // Perform consumer action
+
+        // This example just logs the values to the console
+        for (Stream stream : stream_in)
+        {
+            for (int num = 0; num < stream.num; num++)
+            {
+                String msg = "Sample data: ";
+                
+                for (int dim = 0; dim < stream.dim; dim++)
+                {
+                    switch (stream.type)
+                    {
+                        case BYTE:
+                            msg += stream.ptrB()[num * stream.dim + dim] + " ";
+                            break;
+                        case CHAR:
+                            msg += stream.ptrC()[num * stream.dim + dim] + " ";
+                            break;
+                        case SHORT:
+                            msg += stream.ptrS()[num * stream.dim + dim] + " ";
+                            break;
+                        case INT:
+                            msg += stream.ptrI()[num * stream.dim + dim] + " ";
+                            break;
+                        case LONG:
+                            msg += stream.ptrL()[num * stream.dim + dim] + " ";
+                            break;
+                        case FLOAT:
+                            msg += stream.ptrF()[num * stream.dim + dim] + " ";
+                            break;
+                        case DOUBLE:
+                            msg += stream.ptrD()[num * stream.dim + dim] + " ";
+                            break;
+                        case BOOL:
+                            msg += stream.ptrBool()[num * stream.dim + dim] + " ";
+                            break;
+                    }
+                }
+                
+                Log.i(msg);
+            }
+        }
+    }
+
+    @Override
+    public void flush(Stream[] stream_in) throws SSJFatalException
+    {
+        // Called once at the pipeline stop (after consume loop)
+        // Used for cleanup
+    }
+}
+```
+
+You can now use your consumer like this:
+
+```java
+// Get pipeline
+Pipeline pipeline = Pipeline.getInstance();
+
+[...]
+
+// Create consumer
+MyConsumer consumer = new MyConsumer();
+
+// Add components to pipeline
+[...]
+pipeline.addConsumer(consumer, transformer);
+
+pipeline.start();
+```
