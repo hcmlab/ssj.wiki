@@ -227,5 +227,156 @@ pipeline.start();
 ```
 
 # Creating Transformers
+The main purpose of transformers is to convert data (e.g., calculate features). To integrate your own transformer, simply create a new Java class that extends the abstract `Transformer` class.
+
+```java
+import hcm.ssj.core.Transformer;
+
+public class MyTransformer extends Transformer
+{
+    
+}
+```
+
+Afterwards, overwrite the abstract methods. A basic structure should look like this:
+
+```java
+import hcm.ssj.core.Cons;
+import hcm.ssj.core.SSJFatalException;
+import hcm.ssj.core.Transformer;
+import hcm.ssj.core.option.Option;
+import hcm.ssj.core.option.OptionList;
+import hcm.ssj.core.stream.Stream;
+
+
+public class MyTransformer extends Transformer
+{
+    public class Options extends OptionList
+    {
+        // Specify your options here
+        public final Option<String> myStringOption = new Option<>("myStringOption", "default value", String.class, "option description");
+        public final Option<Boolean> myBooleanOption = new Option<>("myBooleanOption", true, Boolean.class, "option description");
+        public final Option<Float> myFloatOption = new Option<>("myFloatOption", 1.0f, Float.class, "option description");
+        public final Option<Integer> myIntOption = new Option<>("myIntOption", 1, Integer.class, "option description");
+
+        private Options()
+        {
+            addOptions();
+        }
+    }
+    public final Options options = new Options();
+
+    public MyTransformer()
+    {
+        _name = "MyTransformer";
+    }
+
+    @Override
+    public OptionList getOptions()
+    {
+        return options;
+    }
+
+    @Override
+    public void enter(Stream[] stream_in, Stream stream_out) throws SSJFatalException
+    {
+        // Called once at the pipeline start (before transform loop)
+        // Used for setup
+    }
+
+    @Override
+    public void transform(Stream[] stream_in, Stream stream_out) throws SSJFatalException
+    {
+        // Perform data processing
+
+        // This example checks if each value of the received data is > 5
+        // Check for correct input datatype
+        if (stream_in[0].type == Cons.Type.FLOAT)
+        {
+            float[] in = stream_in[0].ptrF();
+            boolean[] out = stream_out.ptrBool();
+
+            // The sample data is received in a 1-dimensional array
+            // So if two samples with three dimensions are received it would look like this:
+            // [s1d1, s1d2, s1d3, s2d1, s2d2, s2d3]
+
+            // Loop through number of samples
+            for (int num = 0; num < stream_in[0].num; num++)
+            {
+                // Loop through dimensions of each sample
+                for (int dim = 0; dim < stream_in[0].dim; dim++)
+                {
+                    // Fill output
+                    out[num * stream_in[0].dim + dim] = in[num * stream_in[0].dim + dim] > 5;
+                }
+            }
+        }
+    }
+
+    @Override
+    public void flush(Stream[] stream_in, Stream stream_out) throws SSJFatalException
+    {
+        // Called once at the pipeline stop (after transform loop)
+        // Used for cleanup
+    }
+
+    @Override
+    public int getSampleDimension(Stream[] stream_in)
+    {
+        // Number of dimensions for the output sample
+        // In this example the same number of dimensions as the first input stream is returned
+        return stream_in[0].dim;
+    }
+
+    @Override
+    public Cons.Type getSampleType(Stream[] stream_in)
+    {
+        // Datatype of the provided samples
+        return Cons.Type.BOOL;
+    }
+
+    @Override
+    public int getSampleNumber(int sampleNumber_in)
+    {
+        // Number of samples returned for each batch of sampleNumber_in
+        // In this example the transformer provides one sample for each received sample
+        return sampleNumber_in;
+    }
+
+    @Override
+    protected void describeOutput(Stream[] stream_in, Stream stream_out)
+    {
+        // Describe the dimensions of the output samples
+        stream_out.desc = new String[stream_out.dim];
+
+        for (int i = 0; i < stream_out.dim; i++)
+        {
+            stream_out.desc[i] = "Dim " + i + " > 5";
+        }
+    }
+}
+```
+
+You can now use your transformer like this:
+
+```java
+// Get pipeline
+Pipeline pipeline = Pipeline.getInstance();
+
+[...]
+
+// Create transformer
+MyTransformer transformer = new MyTransformer();
+transformer.options.myStringOption.set("custom value");
+
+// Create consumer
+Logger logger = new Logger();
+
+// Add components to pipeline
+pipeline.addTransformer(transformer, sensorChannel);
+pipeline.addConsumer(logger, transformer);
+
+pipeline.start();
+```
 
 # Creating Consumers
