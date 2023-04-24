@@ -509,6 +509,7 @@ Pipeline pipeline = Pipeline.getInstance();
 
 // Create consumer
 MyConsumer consumer = new MyConsumer();
+consumer.options.myStringOption.set("custom value");
 
 // Add components to pipeline
 [...]
